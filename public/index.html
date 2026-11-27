@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>vHOSTea · 文件库</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- 登录 -->
+    <main id="login-view" class="login-view hidden">
+      <form id="login-form" class="login-card" novalidate>
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6366f1" />
+                <stop offset="1" stop-color="#4338ca" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#lg-a)" />
+            <path d="M4 10.5A2.5 2.5 0 0 1 6.5 8h6l2.5 3h10.5A2.5 2.5 0 0 1 28 13.5v9A2.5 2.5 0 0 1 25.5 25h-19A2.5 2.5 0 0 1 4 22.5z" fill="#fff" opacity=".95" />
+          </svg>
+          <span class="brand-name">vHOSTea</span>
+        </div>
+        <h1>登录文件库</h1>
+        <p class="login-sub">输入管理员账号以访问文件</p>
+        <label class="field">
+          <span>账号</span>
+          <input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required />
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button class="btn primary block" type="submit" id="login-submit">登录</button>
+        <button class="btn ghost block" type="button" id="login-back" style="margin-top:10px">返回浏览</button>
+        <p class="login-foot">系统仅开放一个管理员账号，登录后可管理文件与文件源</p>
+      </form>
+    </main>
+
+    <!-- 主应用 -->
+    <div id="app-view" class="app hidden">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="#/" id="brand-link">
+            <span class="brand-name">vHOSTea</span>
+          </a>
+          <div class="topbar-right">
+            <span class="user-chip" id="user-chip"></span>
+            <button class="icon-btn" id="login-btn" title="管理员登录" aria-label="管理员登录" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8.2" r="3.6" />
+                <path d="M4.8 20c.9-3.6 3.8-5.5 7.2-5.5s6.3 1.9 7.2 5.5" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="password-btn" title="修改管理员密码" aria-label="修改管理员密码">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="12" r="3.4" />
+                <path d="M11.4 12H20M17.5 12v3M20 12v2.2" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="admin-btn" title="文件源管理" aria-label="文件源管理">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h16M4 17h10" />
+                <circle cx="18" cy="17" r="2.4" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="logout-btn" title="退出登录" aria-label="退出登录">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+                <path d="M10 8l-4 4 4 4M6 12h9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="shell">
+        <aside class="sidebar">
+          <div class="sidebar-title">文件源</div>
+          <nav id="source-list" class="source-list" aria-label="文件源"></nav>
+          <div class="sidebar-foot" id="storage-hint"></div>
+        </aside>
+
+        <main class="content">
+          <div class="content-head">
+            <nav id="breadcrumb" class="breadcrumb" aria-label="当前路径"></nav>
+            <div class="content-actions">
+              <button class="icon-btn" id="upload-btn" title="上传文件" aria-label="上传文件" hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V4M7.5 8.5L12 4l4.5 4.5" />
+                  <path d="M5 20h14" />
+                </svg>
+              </button>
+              <button class="icon-btn" id="mkdir-btn" title="新建文件夹" aria-label="新建文件夹" hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7.6A1.6 1.6 0 0 1 4.6 6h4.2l1.9 1.9h8.7A1.6 1.6 0 0 1 21 9.5v8.1a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 17.6z" />
+                  <path d="M12 11v5M9.5 13.5h5" />
+                </svg>
+              </button>
+              <input type="file" id="upload-input" multiple hidden />
+              <label class="search">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M16 16l4 4" />
+                </svg>
+                <input id="search-input" type="search" placeholder="筛选当前目录" />
+              </label>
+              <button class="icon-btn" id="view-btn" title="切换视图" aria-label="切换视图"></button>
+              <button class="icon-btn" id="refresh-btn" title="刷新" aria-label="刷新">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 12a8 8 0 1 1-2.3-5.7" />
+                  <path d="M20 4v5h-5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="meta-line"><span id="dir-meta">正在加载…</span></div>
+          <div id="file-area" class="file-area"></div>
+        </main>
+      </div>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

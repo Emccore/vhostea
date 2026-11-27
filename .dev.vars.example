@@ -1,0 +1,21 @@
+# 唯一管理员账号：系统不存在访客或其它账号。密码至少 10 位。
+# 推荐用 install.sh 生成 AUTH_PASSWORD_HASH，或部署后在网页右上角钥匙按钮修改。
+AUTH_USER=admin
+AUTH_PASSWORD=请替换为至少10位的强密码
+# AUTH_PASSWORD_HASH=pbkdf2_sha256$100000$salt$hash
+SESSION_SECRET=replace-with-32-bytes-of-random
+SESSION_TTL_HOURS=12
+FILE_SOURCES='[{"id":"media","name":"素材库","type":"autoindex","baseUrl":"https://files.example.com/files","note":"Apache/nginx 目录索引"},{"id":"dav","name":"WebDAV","type":"webdav","baseUrl":"https://dav.example.com/files","note":"项目文档"}]'
+
+# 以下仅独立服务器（node server/index.mjs）使用，Cloudflare Pages 会忽略
+PORT=28090
+# auto：有证书就用，没有就自动生成自签证书；on：强制 TLS；off：关闭 TLS
+TLS=auto
+# TLS_SAN=DNS:localhost,IP:127.0.0.1
+# 单文件上限（MB）：默认 512000 = 500GB；分块默认 32MB
+# MAX_UPLOAD_MB=512000
+# UPLOAD_CHUNK_MB=32
+# 超过该体积（MB）改用 node:http(s) 直连 WebDAV，避免 fetch 长上传超时
+# LARGE_UPLOAD_DIRECT_MB=1024
+# 仅当部署在 nginx / Caddy 等反向代理后才设为 1，否则按真实连接 IP 限流
+# TRUST_PROXY=0

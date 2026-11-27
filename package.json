@@ -1,0 +1,21 @@
+{
+  "name": "vhostea",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "基于 Cloudflare Pages 的轻量在线文件库（账密登录 + 可自定义文件源）",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy",
+    "serve": "node server/index.mjs",
+    "server": "node server/index.mjs",
+    "install:server": "bash server/install.sh",
+    "hash": "node scripts/hash-password.mjs",
+    "secret": "node scripts/gen-secret.mjs",
+    "test": "node tests/smoke.mjs",
+    "mock": "node tests/mock-origin.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

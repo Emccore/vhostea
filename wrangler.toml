@@ -1,0 +1,17 @@
+# Cloudflare Pages 项目配置
+name = "vhostea"
+compatibility_date = "2026-11-20"
+pages_build_output_dir = "public"
+
+# KV：保存文件源配置与改密记录（网页端管理文件源需要）
+[[kv_namespaces]]
+binding = "KV"
+id = "44b311e6c42b46caa137928631071882"
+
+# R2 存储桶绑定（未启用；需要时去掉注释并创建同名桶）
+# [[r2_buckets]]
+# binding = "BUCKET"
+# bucket_name = "vhostea-files"
+
+# 可选：给 Functions 单独的兼容日期
+# [env.preview]

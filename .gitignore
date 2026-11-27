@@ -1,0 +1,9 @@
+node_modules/
+.dev.vars
+.wrangler/
+dist/
+.DS_Store
+*.log
+tests/.dev.vars
+data/
+server/certs/
