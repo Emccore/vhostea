@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://file.2008828.xyz/api",
+      "service-desc": [
+        {
+          "href": "https://file.2008828.xyz/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://github.com/Emccore/vhostea#readme",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://file.2008828.xyz/api/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "serverInfo": {
+    "name": "vhostea",
+    "version": "1.0.0"
+  },
+  "description": "vHOSTea 文件库只读 MCP 服务：列出公开文件源、浏览目录。",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://file.2008828.xyz/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {},
+    "prompts": {}
+  }
+}
